@@ -191,18 +191,6 @@
             padding: 24px 0;
         }
 
-        .footer-link {
-            color: var(--Kenchiszn-muted);
-            text-decoration: none;
-            font-size: 14px;
-            margin: 0 12px;
-        }
-
-        .footer-link:hover {
-            color: var(--Kenchiszn-red);
-            text-decoration: underline;
-        }
-
         .hidden {
             display: none;
         }
@@ -214,7 +202,6 @@
 </head>
 
 <body>
-    <p id="alertScreen"></p>
     <nav class="navbar navbar-expand-md">
         <div class="container-xl">
             <a class="navbar-brand" href="#">
@@ -231,8 +218,10 @@
         <div class="container d-flex flex-column align-items-center">
 
             <!-- Alert Area -->
-            <div aria-live="assertive" class="alert alert-danger alert-dismissible fade show d-none mb-4 w-100"
-                id="alertScreen" role="alert" style="max-width: 440px;">
+            <div aria-live="assertive"
+                class="alert alert-danger alert-dismissible fade show d-none mb-4 w-100 position-fixed top-0 start-50 translate-middle-x mt-3 shadow"
+                id="alertScreen" role="alert"
+                style="z-index: 1080; min-width: 300px; max-width: 90%; text-align: center;">
                 <span id="alertScreenText"></span>
                 <button aria-label="Close" class="btn-close" onclick="hideAlert()" type="button"></button>
             </div>
@@ -396,7 +385,7 @@
             myBank.registerWithEmailAndPassword(fullname, email, password)
                 .then((res) => {
                     console.log(res);
-                    alertScreen.innerHTML = res['message']
+                    showAlert(res['message'], res['status'])
                     if (res['status']) {
                         window.location.href = "./dashboard.html"
                     }
@@ -408,7 +397,7 @@
             myBank.registerWithGoogle()
                 .then((res) => {
                     console.log(res);
-                    alertScreen.innerHTML = res['message']
+                    showAlert(res['message'], res['status'])
                     if (res['status']) {
                         window.location.href = "./dashboard.html"
                     }
@@ -421,8 +410,8 @@
             let password = login_pass.value
             myBank.loginWithEmailAndPassword(email, password)
                 .then((res) => {
+                    showAlert(res['message'], res['status'])
                     console.log(res);
-                    alertScreen.innerHTML = res['message']
                     if (res['status']) {
                         window.location.href = "./dashboard.html"
                     }
@@ -434,13 +423,13 @@
             const email = login_email.value.trim()
 
             if (!email) {
-                alertScreen.innerHTML = "Please enter your email first.";
+                showAlert("Please enter your email first.", false);
                 return;
             }
             myBank.resetPassword(email)
                 .then((res) => {
                     console.log(res);
-                    alertScreen.innerHTML = res['message']
+                    showAlert(res['message'], res['status'])
                 })
         })
 
@@ -459,6 +448,36 @@
             registerPane.classList.remove('show', 'active');
             loginPane.classList.add('show', 'active');
         });
+
+
+        const alertScreen = document.getElementById("alertScreen")
+        const alertScreenText = document.getElementById("alertScreenText")
+
+        let alertTimeout;
+
+        function hideAlert() {
+            if (alertScreen) {
+                alertScreen.classList.add("d-none")
+                alertScreen.classList.remove("show")
+            }
+            if (alertScreenText) {
+                alertScreenText.innerHTML = ""
+            }
+        }
+
+        function showAlert(message, isSuccess = true) {
+            if (!alertScreen || !alertScreenText) return
+
+            alertScreenText.innerHTML = message
+            alertScreen.classList.remove("d-none", "alert-success", "alert-danger")
+            alertScreen.classList.add(isSuccess ? "alert-success" : "alert-danger")
+            alertScreen.classList.add("show")
+
+            clearTimeout(alertTimeout)
+            alertTimeout = setTimeout(() => {
+                hideAlert()
+            }, 3000)
+        }
     </script>
 
 </body>

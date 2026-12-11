@@ -1,5 +1,6 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+import firebaseConfig from "./firebaseConfig.js";
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -7,23 +8,11 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   onAuthStateChanged,
+  getAdditionalUserInfo,
   sendPasswordResetEmail,
   signOut
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
-
-const firebaseConfig = {
-
- apiKey: "AIzaSyDQbat-A3kLJfY1j_Ahjs0eCtQT52J1udI",
-  authDomain: "kenchiszn.firebaseapp.com",
-  projectId: "kenchiszn",
-  storageBucket: "kenchiszn.firebasestorage.app",
-  messagingSenderId: "345612733507",
-  appId: "1:345612733507:web:f932200b78896fe85198f6",
-  databaseURL: "https://kenchiszn-default-rtdb.firebaseio.com"
-};
-
-
 
 export default class FirebaseBank {
   current_user = null
@@ -45,12 +34,12 @@ export default class FirebaseBank {
     }
 
     return createUserWithEmailAndPassword(this.auth, email, password)
-      .then((userCredential) => {
+      .then(async(userCredential) => {
         const user = userCredential.user;
         console.log(user);
 
         //save user to db
-        this.saveUsertoDB(user, fullname)
+        await this.saveUsertoDB(user, fullname)
 
         return {
           status: true,
@@ -73,10 +62,10 @@ export default class FirebaseBank {
 
 
   registerWithGoogle() {
-
     return signInWithPopup(this.auth, this.provider)
       .then((result) => {
         const user = result.user;
+        // await this.saveUsertoDB(user, user.displayName)
         return {
           status: true,
           message: "Account created successfully",
@@ -140,8 +129,9 @@ export default class FirebaseBank {
   }
 
   checkUserAuth() {
-      let result = new Promise((resolve)=>{
-            onAuthStateChanged(this.auth, (user)=>{
+      return new Promise((resolve)=>{
+         const unsubscribe = onAuthStateChanged(this.auth, (user)=>{
+            unsubscribe()
                 if(user){
                     
                     this.getUserById(user.uid)
@@ -154,8 +144,6 @@ export default class FirebaseBank {
                 }
             })
         })
-
-        return result
   }
 
   setPin(pin) {
@@ -201,7 +189,7 @@ export default class FirebaseBank {
 
 
     const userRef = ref(this.database, 'users/' + userId)
-    set(userRef, {
+    return set(userRef, {
       userId,
       fullname,
       email,
@@ -213,11 +201,13 @@ export default class FirebaseBank {
   }
 
 
-  async getUserById(uid) {
- const userRef = ref(this.database, "users/" + uid)
+getUserById(uid){
+        const userRef = ref(this.database, "users/" + uid)
         let res = new Promise((resolve)=>{
             onValue(userRef, (snapshot) => {
                 const data = snapshot.val();
+
+                // set current user 
                 this.current_user = data
 
                 resolve(data)
@@ -225,8 +215,8 @@ export default class FirebaseBank {
         })
 
         return res
-  }
-  
+    }
+
   getUserByAccount(recipient_acct) {
     let recipient = new Promise((resolve) => {
       const userRef = ref(this.database, "users/")
@@ -264,7 +254,7 @@ export default class FirebaseBank {
 
     console.log(this.current_user, 'qwerty');
 
-    this.logTransaction("Deposit", amount, this.current_user.account_no)
+    this.logTransaction("Deposit", amount, this.current_user.userId, null, this.current_user.account_no, null)
 
     return {
       status: true,
@@ -306,7 +296,7 @@ export default class FirebaseBank {
     let userRef = ref(this.database, "users/" + this.current_user.userId)
     set(userRef, this.current_user)
 
-    this.logTransaction("Withdrawal", amount, this.current_user.account_no)
+    this.logTransaction("Withdrawal", amount, this.current_user.userId, this.current_user.account_no, null)
 
     return {
       status: true,
@@ -358,7 +348,9 @@ export default class FirebaseBank {
     let recipient_ref = ref(this.database, "users/" + recipient.userId)
     set(recipient_ref, recipient)
 
-    this.logTransaction("Transfer", amount, this.current_user.account_no, recipient.account_no)
+    this.logTransaction("Transfer out", amount, this.current_user.userId, this.current_user.account_no, recipient.account_no)
+    this.logTransaction("Transfer In", amount, recipient.userId, this.current_user.account_no, recipient.account_no)
+
 
     return {
       status: true,
@@ -368,21 +360,23 @@ export default class FirebaseBank {
 
   }
 
-  logTransaction(type, amount) {
+  logTransaction(type, amount, userId, senderAccount, receiverAccount) {
     let trxId = Date.now().toString()
     let trxData = {
         id: trxId,
         amount: parseFloat(amount),
         type: type,
+        sender: senderAccount,
+        receiver: receiverAccount,
         date: new Date().toLocaleString()
     }
 
-    if (!this.current_user.transactions) {
-        this.current_user.transactions = {}
-    }
-    this.current_user.transactions[trxId] = trxData
+    // if (!this.current_user.transactions) {
+    //     this.current_user.transactions = {}
+    // }
+    // this.current_user.transactions[trxId] = trxData
 
-    let trxRef = ref(this.database, "users/" + this.current_user.userId + "/transactions/" + trxId)
+    let trxRef = ref(this.database, "users/" + userId + "/transactions/" + trxId)
     set(trxRef, trxData)
 
     return trxData

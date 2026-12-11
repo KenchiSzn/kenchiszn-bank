@@ -204,6 +204,9 @@
             top: 20px;
             right: 20px;
             z-index: 2000;
+            transition: opacity 0.3s ease-in-out;
+            background-color: var(--Kenchiszn-bg) !important;
+            color: black !important;
         }
 
         .main-content {
@@ -225,7 +228,8 @@
 </head>
 
 <body>
-    <p id="alertScreen"></p>
+    <p id="alertScreen" class="alert position-fixed top-0 start-50 translate-middle-x mt-3 shadow d-none"
+        style="z-index: 1080; min-width: 300px; max-width: 90%; text-align: center;"></p>
     <header class="top-navbar fixed-top d-flex justify-content-between align-items-center px-4">
         <a class="h5 fw-bold m-0" style="letter-spacing: -0.015em;">
             <img src="./color-circle-icon-layout.png" class="rounded-circle" style="width: 70px;" alt="Kenchiszn">
@@ -237,10 +241,9 @@
             <button class="btn btn-Kenchiszn-secondary p-2 d-flex align-items-center">
                 <span class="material-symbols-outlined">settings</span>
             </button>
-            <div class="user-avatar"
-                data-alt="A professional headshot of a corporate executive in a modern office setting, soft natural light, minimalist background, high-end photography style consistent with a red and white institutional branding."
-                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtnPCTbi7sKvMf--dOXSUjnToYePcPtiV5M16WoSuzofWIK1ZHghlN_DRf7TmpU8jXzrRmI6E2wFb7Zi24vFTT8Bonys1H0yF403szx5WrREymY75HCs27_pQFMpj1aLLe07865k4ccEHR-IxZFB7DkIXdbmNRtSXPZRFQ9Nvu1yoFUiNsTYVkafk2QrHLLudHv3zr7G5lO6i3bGEvI4PlM14oKKsBdSluZwtHhzFXA7S14Tw_wuA5')">
-            </div>
+            <button class="user-avatar btn-Kenchiszn-secondary p-2 d-flex align-items-center">
+                <span class="material-symbols-outlined">person</span>
+            </button>
         </div>
     </header>
     <aside class="sidebar">
@@ -362,14 +365,6 @@
                     <div class="Kenchiszn-card bg-white d-flex flex-col justify-content-between align-content-center">
                         <div>
                             <h3 class="h5 fw-bold mb-3">Transaction PIN</h3>
-                            <!-- <div class="mb-4">
-                                    <div class="d-flex align-items-center gap-2 mb-2">
-                                        <span class="material-symbols-outlined text-success">verified_user</span>
-                                        <span class="small fw-semibold">2FA Active</span>
-                                    </div>
-                                    <p class="small text-muted">Manage your secure entry PIN for all
-                                        transactions.</p>
-                                </div> -->
                             <div class="mb-3">
                                 <label class="form-label small text-muted">Enter PIN</label>
                                 <input class="form-control text-center fs-4 ls-lg" id="userPin" maxlength="4"
@@ -407,6 +402,8 @@
                                     <th class="text-center">ID</th>
                                     <th class="text-center">Amount</th>
                                     <th class="text-center">Type</th>
+                                    <th class="text-center">Sender</th>
+                                    <th class="text-center">Receiver</th>
                                     <th class="text-center">Date &amp; Time</th>
                                 </tr>
                             </thead>
@@ -425,52 +422,31 @@
                     </footer>
                 </div>
             </div>
-            <div class="modal fade" id="pinModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+            <!-- PIN Modal -->
+            <div class="modal fade" id="pinModal" data-bs-backdrop="static" tabindex="-1">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title">Enter your PIN</h5>
+                            <h5 class="modal-title">Enter PIN</h5>
                             <button type="button" class="btn-close" id="pinCancelBtn"></button>
                         </div>
-                        <div class="modal-body">
-                            <input type="password" id="pinDisplay" class="form-control mb-3" readonly maxlength="4">
-                            <div id="pinError" class="text-danger text-center small mb-2" style="min-height:1.2em;">
+                        <div class="modal-body text-center">
+                            <input type="password" id="pinInput" class="form-control text-center mb-3" maxlength="4"
+                                inputmode="numeric" readonly>
+                            <div class="d-grid gap-2" style="grid-template-columns: repeat(3, 1fr); display: grid;">
+                                <button class="btn btn-outline-secondary pin-key" data-key="1">1</button>
+                                <button class="btn btn-outline-secondary pin-key" data-key="2">2</button>
+                                <button class="btn btn-outline-secondary pin-key" data-key="3">3</button>
+                                <button class="btn btn-outline-secondary pin-key" data-key="4">4</button>
+                                <button class="btn btn-outline-secondary pin-key" data-key="5">5</button>
+                                <button class="btn btn-outline-secondary pin-key" data-key="6">6</button>
+                                <button class="btn btn-outline-secondary pin-key" data-key="7">7</button>
+                                <button class="btn btn-outline-secondary pin-key" data-key="8">8</button>
+                                <button class="btn btn-outline-secondary pin-key" data-key="9">9</button>
+                                <button class="btn btn-outline-danger" id="pinClearBtn">C</button>
+                                <button class="btn btn-outline-secondary pin-key" data-key="0">0</button>
+                                <button class="btn btn-outline-success" id="pinConfirmBtn">OK</button>
                             </div>
-
-                            <div class="row g-2">
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="1">1</button></div>
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="2">2</button></div>
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="3">3</button></div>
-
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="4">4</button></div>
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="5">5</button></div>
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="6">6</button></div>
-
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="7">7</button></div>
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="8">8</button></div>
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="9">9</button></div>
-
-                                <div class="col-4"><button class="btn btn-outline-secondary w-100 pin-key"
-                                        id="pinClearBtn">Clear</button>
-                                </div>
-                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
-                                        data-key="0">0</button></div>
-                                <div class="col-4"><button class="btn btn-outline-secondary w-100 pin-key"
-                                        id="pinBackBtn">⌫</button></div>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" id="pinCancelBtn2">Cancel</button>
-                            <button type="button" class="btn btn-primary" id="pinConfirmBtn">Confirm</button>
                         </div>
                     </div>
                 </div>
@@ -523,21 +499,23 @@
             })
 
 
-
         logoutUser.addEventListener("click", () => {
             myBank.logout()
         })
 
-        depositAction.addEventListener("click", () => {
-            let pin = prompt("Enter your PIN to confirm deposit")
+        depositAction.addEventListener("click", async () => {
+            let amount = depositAmount.value
+            let pin = await requestPin()
+
             if (!pin) {
-                alertScreen.innerHTML = "Incorrect PIN"
+                showAlert("PIN is required", false)
                 return
             }
-            let amount = depositAmount.value
+
             let res = myBank.performDeposit(amount, pin)
             // console.log(res);
-            alertScreen.innerHTML = res['message']
+            showAlert(res['message'], res['status'])
+
             if (res['status']) {
                 let user = res['data']
                 depositAmount.value = ""
@@ -547,16 +525,16 @@
 
         })
 
-        withdrawAction.addEventListener("click", () => {
-            let pin = prompt("Enter your PIN to confirm withdrawal")
+        withdrawAction.addEventListener("click", async () => {
+            let amount = withdrawAmount.value
+            let pin = await requestPin()
             if (!pin) {
-                alertScreen.innerHTML = "Incorrect PIN"
+                showAlert = ("PIN is required", false)
                 return
             }
-            let amount = withdrawAmount.value
             let res = myBank.performWithdrawal(amount, pin)
+            showAlert(res['message'], res['status'])
             // console.log(res);
-            alertScreen.innerHTML = res['message']
             if (res['status']) {
                 let user = res['data']
                 withdrawAmount.value = ""
@@ -566,38 +544,36 @@
 
         })
 
-        transferAction.addEventListener("click", () => {
+        transferAction.addEventListener("click", async () => {
             let recipient_acct = transferAccount.value
             let amount = transferAmount.value
 
             if (recipient_acct == "") {
-                alertScreen.innerHTML = "Recipient account required"
+                showAlert("Recipient account required", false)
                 return;
             }
 
-            let pin = prompt("Enter your PIN to confirm transfer")
-            if (!pin) {
-                alertScreen.innerHTML = "Incorrect PIN"
+            let recipient = await myBank.getUserByAccount(recipient_acct)
+            if (!recipient) {
+                showAlert("Account not found", false)
                 return
             }
-            myBank.getUserByAccount(recipient_acct)
-                .then((recipient) => {
-                    console.log(recipient);
+            let pin = await requestPin()
+            if (!pin) {
+                showAlert("PIN is required", false)
+                return
+            }
+            console.log(recipient);
+            let res = myBank.performTransfer(recipient, amount, pin)
+            showAlert(res['message'], res['status'])
+            if (res['status']) {
+                let user = res['data']
+                transferAccount.value = ""
+                transferAmount.value = ""
+                reload_dashboard(user)
+                reload_transactions(user)
+            }
 
-                    if (recipient) {
-                        let res = myBank.performTransfer(recipient, amount, pin)
-                        alertScreen.innerHTML = res['message']
-                        if (res['status']) {
-                            let user = res['data']
-                            transferAccount.value = ""
-                            transferAmount.value = ""
-                            reload_dashboard(user)
-                            reload_transactions(user)
-                        }
-                    } else {
-                        alertScreen.innerHTML = "Account not found"
-                    }
-                })
         })
 
 
@@ -632,17 +608,31 @@
             <td>${trx.id}</td>
             <td>$${trx.amount}</td>
             <td>${trx.type}</td>
+            <td>${trx.sender}</td>
+            <td>${trx.receiver}</td>
             <td>${trx.date}</td>
         `
                 trxScreen.appendChild(row)
             })
         }
 
+        let alertTimeout;
+        function showAlert(message, isSuccess = true) {
+            alertScreen.innerHTML = message
+            alertScreen.classList.remove("d-none", "alert-success", "alert-danger")
+            alertScreen.classList.add(isSuccess ? "alert-success" : "alert-danger")
+
+            clearTimeout(alertTimeout)
+            alertTimeout = setTimeout(() => {
+                alertScreen.classList.add("d-none")
+            }, 3000)
+        }
+
         const pinModalEl = document.getElementById("pinModal")
         const pinModal = new bootstrap.Modal(pinModalEl)
         const pinInput = document.getElementById("pinInput")
 
-        function askForPin() {
+        function requestPin() {
             return new Promise((resolve) => {
                 pinInput.value = ""
 
