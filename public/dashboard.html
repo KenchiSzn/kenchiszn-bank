@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kenchiszn Institutional Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --Kenchiszn-red: #D50000;
+            --Kenchiszn-bg: #fff8f6;
+            --Kenchiszn-surface: #ffe9e6;
+            --Kenchiszn-surface-variant: #fedbd5;
+            --Kenchiszn-text: #291714;
+            --Kenchiszn-border: #e8bcb5;
+            --Kenchiszn-sidebar-bg: #fff8efe;
+            --Kenchiszn-on-surface: #5e3f3a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--Kenchiszn-bg);
+            color: var(--Kenchiszn-text);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 260px;
+            height: calc(100vh - 64px);
+            position: fixed;
+            top: 64px;
+            left: 0;
+            background-color: var(--Kenchiszn-sidebar-bg);
+            border-right: 1px solid var(--Kenchiszn-border);
+            padding: 1.5rem 1rem;
+            z-index: 1040;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .table-container {
+            background: white;
+            border: 1px solid var(--Kenchiszn-border);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .table thead th {
+            background-color: var(--Kenchiszn-red);
+            color: white;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--Kenchiszn-border);
+            padding: 1rem;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--Kenchiszn-border);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        .top-navbar {
+            height: 100;
+            background-color: var(--Kenchiszn-bg);
+            border-bottom: 1px solid var(--Kenchiszn-border);
+            z-index: 1050;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: var(--Kenchiszn-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            background-color: var(--Kenchiszn-surface);
+            color: var(--Kenchiszn-red);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Kenchiszn Custom Components */
+        .btn-Kenchiszn-primary {
+            background-color: var(--Kenchiszn-red);
+            color: white;
+            border: none;
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .btn-Kenchiszn-primary:hover {
+            background-color: #b50000;
+            color: white;
+        }
+
+        .btn-Kenchiszn-secondary {
+            background-color: var(--Kenchiszn-surface);
+            color: var(--Kenchiszn-text);
+            border: none;
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .Kenchiszn-card {
+            background-color: var(--Kenchiszn-bg);
+            border: 1px solid var(--Kenchiszn-border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            height: 100%;
+        }
+
+        .search-container {
+            background-color: var(--Kenchiszn-surface);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            width: 300px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            padding: 0.5rem;
+            color: var(--Kenchiszn-text);
+            width: 100%;
+        }
+
+        .search-input:focus {
+            outline: none;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding: 2rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--Kenchiszn-border);
+        }
+
+        .trend-up {
+            color: #078807;
+            font-weight: 600;
+        }
+
+        .trend-down {
+            color: #ba1a1a;
+            font-weight: 600;
+        }
+
+        #alertScreen {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding-top: 64px;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <p id="alertScreen"></p>
+    <header class="top-navbar fixed-top d-flex justify-content-between align-items-center px-4">
+        <a class="h5 fw-bold m-0" style="letter-spacing: -0.015em;">
+            <img src="./color-circle-icon-layout.png" class="rounded-circle" style="width: 70px;" alt="Kenchiszn">
+        </a>
+        <div class="d-flex align-items-center gap-3 justify-content-start">
+            <button class="btn btn-Kenchiszn-secondary p-2 d-flex align-items-center">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="btn btn-Kenchiszn-secondary p-2 d-flex align-items-center">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+            <div class="user-avatar"
+                data-alt="A professional headshot of a corporate executive in a modern office setting, soft natural light, minimalist background, high-end photography style consistent with a red and white institutional branding."
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtnPCTbi7sKvMf--dOXSUjnToYePcPtiV5M16WoSuzofWIK1ZHghlN_DRf7TmpU8jXzrRmI6E2wFb7Zi24vFTT8Bonys1H0yF403szx5WrREymY75HCs27_pQFMpj1aLLe07865k4ccEHR-IxZFB7DkIXdbmNRtSXPZRFQ9Nvu1yoFUiNsTYVkafk2QrHLLudHv3zr7G5lO6i3bGEvI4PlM14oKKsBdSluZwtHhzFXA7S14Tw_wuA5')">
+            </div>
+        </div>
+    </header>
+    <aside class="sidebar">
+        <div>
+            <div class="d-flex align-items-center gap-3 mb-4 px-2">
+                <div class="bg-danger bg-opacity-10 p-2 rounded">
+                    <span class="material-symbols-outlined text-danger">shield</span>
+                </div>
+                <div>
+                    <div class="fw-bold text-danger small">Secure Banking</div>
+                    <div class="text-uppercase text-muted" style="font-size: 9px; letter-spacing: 1px;">Verified Session
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-grow-1">
+                <a class="nav-link-custom active" href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-link-custom" href="./transactionHistory.html">
+                    <span class="material-symbols-outlined">history</span>
+                    <span>Transaction History</span>
+                </a>
+            </nav>
+        </div>
+        <div class="mt-auto">
+            <a class="nav-link-custom" href="#" id="logoutUser">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container-fluid p-4">
+            <div class="row mb-4 align-items-end">
+                <div class="col">
+                    <h1 class="display-6 fw-black mb-1">Welcome back <span id="displayScreen"></span></h1>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-Kenchiszn-primary">Support</button>
+                </div>
+            </div>
+            <!-- Bento Stats Grid -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-6 col-md-6">
+                    <div class="stat-card bg-white">
+                        <p class="text-muted small mb-1">Total Balance</p>
+                        <h2 class="fw-bold mb-1" id="balanceScreen"><b>$</b></h2>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="stat-card bg-white">
+                        <p class="text-muted small mb-1">Account Number</p>
+                        <h2 class="fw-bold mb-1" id="numberScreen"></h2>
+                        <!-- <span class="text-muted">Primary Checking</span> -->
+                    </div>
+                </div>
+            </div>
+            <!-- Main Actions Area -->
+            <div class="row g-4">
+                <!-- Transaction Forms -->
+                <div class="col-lg-8">
+                    <div class="Kenchiszn-card bg-white">
+                        <h3 class="h5 fw-bold mb-4">Quick Operations</h3>
+                        <ul class="nav nav-tabs mb-4" id="operationTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" data-bs-target="#deposit" data-bs-toggle="tab"
+                                    id="deposit-tab" type="button" style="color: black;">Deposit</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-target="#withdraw" data-bs-toggle="tab"
+                                    id="withdraw-tab" type="button" style="color: black;">Withdraw</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-target="#transfer" data-bs-toggle="tab"
+                                    id="transfer-tab" type="button" style="color: black;">Transfer</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="operationTabsContent">
+                            <!-- Deposit -->
+                            <div class="tab-pane fade show active" id="deposit" role="tabpanel">
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small">Amount to Deposit</label>
+                                    <input class="form-control form-control-lg" id="depositAmount" placeholder="0.00"
+                                        type="number" />
+                                </div>
+                                <button class="btn btn-Kenchiszn-primary w-100 py-3" id="depositAction">Confirm
+                                    Deposit</button>
+                            </div>
+                            <!-- Withdraw -->
+                            <div class="tab-pane fade" id="withdraw" role="tabpanel">
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small">Amount to Withdraw</label>
+                                    <input class="form-control form-control-lg" id="withdrawAmount" placeholder="0.00"
+                                        type="number" />
+                                </div>
+                                <button class="btn btn-Kenchiszn-primary w-100 py-3" id="withdrawAction">Process
+                                    Withdrawal</button>
+                            </div>
+                            <!-- Transfer -->
+                            <div class="tab-pane fade" id="transfer" role="tabpanel">
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small">Recipient Account Number</label>
+                                    <input class="form-control mb-3" id="transferAccount"
+                                        placeholder="Recipient account number" type="text" />
+                                    <label class="form-label text-muted small">Amount to Transfer</label>
+                                    <input class="form-control form-control-lg" id="transferAmount" placeholder="0.00"
+                                        type="number" />
+                                </div>
+                                <button class="btn btn-Kenchiszn-primary w-100 py-3" id="transferAction">Send
+                                    Transfer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- PIN & Security -->
+                <div class="col-lg-4">
+                    <div class="Kenchiszn-card bg-white d-flex flex-col justify-content-between align-content-center">
+                        <div>
+                            <h3 class="h5 fw-bold mb-3">Transaction PIN</h3>
+                            <!-- <div class="mb-4">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <span class="material-symbols-outlined text-success">verified_user</span>
+                                        <span class="small fw-semibold">2FA Active</span>
+                                    </div>
+                                    <p class="small text-muted">Manage your secure entry PIN for all
+                                        transactions.</p>
+                                </div> -->
+                            <div class="mb-3">
+                                <label class="form-label small text-muted">Enter PIN</label>
+                                <input class="form-control text-center fs-4 ls-lg" id="userPin" maxlength="4"
+                                    placeholder="****" type="password" />
+                            </div>
+                            <button class="btn btn-Kenchiszn-primary w-100 mb-2" id="setPin">Set PIN</button>
+                        </div>
+                        <div class="mt-4 pt-4 border-top">
+                            <div class="rounded-3 h-32 w-full bg-cover"
+                                data-alt="An abstract visualization of digital security, featuring red light paths and secure nodes on a clean white background, reflecting high-end cybersecurity for a financial institution."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEvAnuAk5-NOJ5CJv6C2989Senrwc7IBq_p-CKNYaJD9cj5lKRWQcn05ja4wwK-qbH_FaA6zF1oGxcsTBUU9uEyLxkvjXwlB42L485uJA588_KyXlsDHOoWqGuwREvhnY7UYrP9KbDaThpy9J-rgsFN7Y5PLl11xqfLYuC3v_slbbsVPJzthjhdz7jcYRFmdXgCGRRd_GH1bha1tT0KTdVXyWcxvARQGZx_xpOJ3PJuolqYV8YW_Gq')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid row">
+                <!-- Header Actions -->
+                <div
+                    class="d-flex flex-column mt-5 flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Transaction History</h1>
+                        <p class="text-muted small mb-0 d-flex align-items-center gap-1">
+                            <span class="material-symbols-outlined fs-6">lock</span>
+                            Detailed record of your verified institutional activity.
+                        </p>
+                    </div>
+                </div>
+                <!-- Table Card -->
+                <div class="table-container">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">ID</th>
+                                    <th class="text-center">Amount</th>
+                                    <th class="text-center">Type</th>
+                                    <th class="text-center">Date &amp; Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trxScreen" class="text-center">
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Footer Disclaimer -->
+                    <footer class="text-center mt-5 mb-4 opacity-50">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            <span class="material-symbols-outlined fs-6">verified_user</span>
+                            <p class="mb-0 text-uppercase fw-bold" style="font-size: 9px; letter-spacing: 2px;">
+                                Encrypted
+                                Audit Log - Kenchiszn Bank Institutional Data Node</p>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+            <div class="modal fade" id="pinModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Enter your PIN</h5>
+                            <button type="button" class="btn-close" id="pinCancelBtn"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="password" id="pinDisplay" class="form-control mb-3" readonly maxlength="4">
+                            <div id="pinError" class="text-danger text-center small mb-2" style="min-height:1.2em;">
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="1">1</button></div>
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="2">2</button></div>
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="3">3</button></div>
+
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="4">4</button></div>
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="5">5</button></div>
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="6">6</button></div>
+
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="7">7</button></div>
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="8">8</button></div>
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="9">9</button></div>
+
+                                <div class="col-4"><button class="btn btn-outline-secondary w-100 pin-key"
+                                        id="pinClearBtn">Clear</button>
+                                </div>
+                                <div class="col-4"><button class="btn btn-outline-dark w-100 pin-key"
+                                        data-key="0">0</button></div>
+                                <div class="col-4"><button class="btn btn-outline-secondary w-100 pin-key"
+                                        id="pinBackBtn">⌫</button></div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" id="pinCancelBtn2">Cancel</button>
+                            <button type="button" class="btn btn-primary" id="pinConfirmBtn">Confirm</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </main>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- <h4>Welcome Back <span id="displayScreen"></span></h4>
+        <div><b>Balance: </b>$<span id="balanceScreen"></span></div>
+        <div><b>Account No: </b><span id="numberScreen"></span></div>
+
+        <p id="alertScreen"></p>
+        <hr>
+        <p>Deposit</p>
+        <input type="number" placeholder="Amount" id="depositAmount"><button id="depositAction">Deposit</button>
+        <hr>
+        <p>Withdrawal</p>
+        <input type="number" placeholder="Amount" id="withdrawAmount"><button id="withdrawAction">Withdraw</button>
+        <hr>
+        <p>Transfer</p>
+        <input type="text" placeholder="Recipient Account" id="transferAccount">
+        <input type="number" placeholder="Amount" id="transferAmount">
+        <button id="transferAction">Transfer</button>
+        <hr> -->
+
+    <script type="module">
+        import FirebaseBank from "./config.js"
+
+        const myBank = new FirebaseBank()
+
+        const reload_dashboard = (user) => {
+            console.log(user);
+            displayScreen.innerHTML = user.fullname
+            balanceScreen.innerHTML = `$${user.balance}`
+            numberScreen.innerHTML = user.account_no
+
+        }
+
+        myBank.checkUserAuth()
+            .then((res) => {
+                if (!res['status'] || !res['data']) {
+                    window.location.href = "./index.html"
+                    return
+                }
+                let user = res['data']
+                reload_dashboard(user)
+                reload_transactions(user)
+
+            })
+
+
+
+        logoutUser.addEventListener("click", () => {
+            myBank.logout()
+        })
+
+        depositAction.addEventListener("click", () => {
+            let pin = prompt("Enter your PIN to confirm deposit")
+            if (!pin) {
+                alertScreen.innerHTML = "Incorrect PIN"
+                return
+            }
+            let amount = depositAmount.value
+            let res = myBank.performDeposit(amount, pin)
+            // console.log(res);
+            alertScreen.innerHTML = res['message']
+            if (res['status']) {
+                let user = res['data']
+                depositAmount.value = ""
+                reload_dashboard(user)
+                reload_transactions(user)
+            }
+
+        })
+
+        withdrawAction.addEventListener("click", () => {
+            let pin = prompt("Enter your PIN to confirm withdrawal")
+            if (!pin) {
+                alertScreen.innerHTML = "Incorrect PIN"
+                return
+            }
+            let amount = withdrawAmount.value
+            let res = myBank.performWithdrawal(amount, pin)
+            // console.log(res);
+            alertScreen.innerHTML = res['message']
+            if (res['status']) {
+                let user = res['data']
+                withdrawAmount.value = ""
+                reload_dashboard(user)
+                reload_transactions(user)
+            }
+
+        })
+
+        transferAction.addEventListener("click", () => {
+            let recipient_acct = transferAccount.value
+            let amount = transferAmount.value
+
+            if (recipient_acct == "") {
+                alertScreen.innerHTML = "Recipient account required"
+                return;
+            }
+
+            let pin = prompt("Enter your PIN to confirm transfer")
+            if (!pin) {
+                alertScreen.innerHTML = "Incorrect PIN"
+                return
+            }
+            myBank.getUserByAccount(recipient_acct)
+                .then((recipient) => {
+                    console.log(recipient);
+
+                    if (recipient) {
+                        let res = myBank.performTransfer(recipient, amount, pin)
+                        alertScreen.innerHTML = res['message']
+                        if (res['status']) {
+                            let user = res['data']
+                            transferAccount.value = ""
+                            transferAmount.value = ""
+                            reload_dashboard(user)
+                            reload_transactions(user)
+                        }
+                    } else {
+                        alertScreen.innerHTML = "Account not found"
+                    }
+                })
+        })
+
+
+
+        setPin.addEventListener("click", () => {
+            let pin = userPin.value.trim()
+            if (!pin) {
+                alertScreen.innerHTML = "Please enter a pin"
+                return
+            }
+            let res = myBank.setPin(pin)
+            alertScreen.innerHTML = res['message']
+            if (res['status']) {
+                let user = res['data']
+                userPin.value = ""
+                reload_dashboard(user)
+            }
+        })
+
+        function reload_transactions(user) {
+            trxScreen.innerHTML = ""
+
+            if (!user.transactions) {
+                return
+            }
+
+            let transactions = Object.values(user.transactions).sort((a, b) => b.id - a.id)
+
+            transactions.forEach((trx) => {
+                let row = document.createElement("tr")
+                row.innerHTML += `
+            <td>${trx.id}</td>
+            <td>$${trx.amount}</td>
+            <td>${trx.type}</td>
+            <td>${trx.date}</td>
+        `
+                trxScreen.appendChild(row)
+            })
+        }
+
+        const pinModalEl = document.getElementById("pinModal")
+        const pinModal = new bootstrap.Modal(pinModalEl)
+        const pinInput = document.getElementById("pinInput")
+
+        function askForPin() {
+            return new Promise((resolve) => {
+                pinInput.value = ""
+
+                function cleanup() {
+                    document.querySelectorAll(".pin-key").forEach(btn => btn.replaceWith(btn.cloneNode(true)))
+                    confirmBtn.replaceWith(confirmBtn.cloneNode(true))
+                    clearBtn.replaceWith(clearBtn.cloneNode(true))
+                    cancelBtn.replaceWith(cancelBtn.cloneNode(true))
+                }
+
+                let confirmBtn = document.getElementById("pinConfirmBtn")
+                let clearBtn = document.getElementById("pinClearBtn")
+                let cancelBtn = document.getElementById("pinCancelBtn")
+
+                document.querySelectorAll(".pin-key").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        if (pinInput.value.length < 4) {
+                            pinInput.value += btn.dataset.key
+                        }
+                    })
+                })
+
+                clearBtn.addEventListener("click", () => {
+                    pinInput.value = ""
+                })
+
+                confirmBtn.addEventListener("click", () => {
+                    let pin = pinInput.value
+                    pinModal.hide()
+                    cleanup()
+                    resolve(pin || null)
+                })
+
+                cancelBtn.addEventListener("click", () => {
+                    pinModal.hide()
+                    cleanup()
+                    resolve(null)
+                })
+
+                pinModal.show()
+            })
+        }
+
+
+    </script>
+
+</body>
+
+</html>

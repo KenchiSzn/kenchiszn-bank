@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History</title>
+</head>
+
+<body>
+    <h3>Transaction History</h3>
+    <table>
+        <thead>
+            <th>ID</th>
+            <th>Amount</th>
+            <th>Sender</th>
+            <th>Receiver</th>
+            <th>Type</th>
+            <th>Date & Time</th>
+        </thead>
+        <tbody id="trxScreen">
+        </tbody>
+    </table>
+    <!DOCTYPE html>
+
+    <html lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Transaction History | Kenchiszn Bank</title>
+        <!-- Bootstrap 5 CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+            rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet" />
+        <style>
+            :root {
+                --Kenchiszn-primary: #D50000;
+                --Kenchiszn-surface: #FFFFFF;
+                --Kenchiszn-bg: #fff8f6;
+                --Kenchiszn-sidebar-bg: #fff0ee;
+                --Kenchiszn-border: #2e2625;
+                --Kenchiszn-text-main: #291714;
+                --Kenchiszn-text-muted: #5e3f3a;
+                --Kenchiszn-accent-secondary: #855300;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: var(--Kenchiszn-bg);
+                color: var(--Kenchiszn-text-main);
+                overflow-x: hidden;
+            }
+
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                vertical-align: middle;
+            }
+
+            /* Top Navbar */
+            .Kenchiszn-navbar {
+                height: 100;
+                background-color: var(--Kenchiszn-surface);
+                border-bottom: 1px solid var(--Kenchiszn-border);
+                z-index: 1050;
+            }
+
+            .Kenchiszn-brand {
+                color: var(--Kenchiszn-primary);
+                font-weight: 700;
+                font-size: 1.5rem;
+                text-decoration: none;
+            }
+
+            /* Sidebar */
+            .Kenchiszn-sidebar {
+                width: 260px;
+                height: calc(100vh - 64px);
+                position: fixed;
+                top: 64px;
+                left: 0;
+                background-color: var(--Kenchiszn-sidebar-bg);
+                border-right: 1px solid var(--Kenchiszn-border);
+                padding: 1.5rem 1rem;
+                z-index: 1040;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .nav-link-custom {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.75rem 1rem;
+                border-radius: 0.5rem;
+                color: var(--Kenchiszn-text-muted);
+                text-decoration: none;
+                font-weight: 500;
+                transition: all 0.2s;
+                margin-bottom: 0.25rem;
+            }
+
+            .nav-link-custom:hover {
+                background-color: #fedbd5;
+                color: var(--Kenchiszn-primary);
+            }
+
+            .nav-link-custom.active {
+                background-color: var(--Kenchiszn-primary);
+                color: #ffffff;
+            }
+
+            /* Main Content Area */
+            .main-content {
+                margin-left: 260px;
+                padding-top: 64px;
+                min-height: 100vh;
+            }
+
+            /* Component Styling */
+            .btn-Kenchiszn-primary {
+                background-color: var(--Kenchiszn-primary);
+                border-color: var(--Kenchiszn-primary);
+                color: white;
+                font-weight: 600;
+            }
+
+            .btn-Kenchiszn-primary:hover {
+                background-color: #b50000;
+                border-color: #b50000;
+                color: white;
+            }
+
+            .btn-Kenchiszn-outline {
+                border: 1px solid var(--Kenchiszn-border);
+                color: var(--Kenchiszn-text-main);
+                background: white;
+            }
+
+            .btn-Kenchiszn-outline:hover {
+                background-color: var(--Kenchiszn-sidebar-bg);
+            }
+
+            .stat-card {
+                background: white;
+                border: 1px solid var(--Kenchiszn-border);
+                border-radius: 0.75rem;
+                padding: 1.5rem;
+                height: 100%;
+            }
+
+            .stat-card.border-primary-top {
+                border-top: 4px solid var(--Kenchiszn-primary);
+            }
+
+            .stat-card.border-secondary-top {
+                border-top: 4px solid var(--Kenchiszn-accent-secondary);
+            }
+
+            .table-container {
+                background: white;
+                border: 1px solid var(--Kenchiszn-border);
+                border-radius: 0.75rem;
+                overflow: hidden;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            }
+
+            .table thead th {
+                background-color: var(--Kenchiszn-primary);
+                color: white;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                border-bottom: 1px solid var(--Kenchiszn-border);
+                padding: 1rem;
+            }
+
+            .table tbody td {
+                padding: 1rem;
+                vertical-align: middle;
+                border-bottom: 1px solid var(--Kenchiszn-border);
+            }
+
+            .status-badge {
+                font-size: 10px;
+                font-weight: 700;
+                padding: 4px 8px;
+                border-radius: 20px;
+                border: 1px solid var(--Kenchiszn-border);
+                background: var(--Kenchiszn-sidebar-bg);
+                color: var(--Kenchiszn-text-muted);
+            }
+
+            .search-input {
+                border-radius: 0.5rem;
+                border: 1px solid var(--Kenchiszn-border);
+                padding-left: 2.5rem;
+                background-color: var(--Kenchiszn-sidebar-bg);
+            }
+
+            .search-container {
+                position: relative;
+            }
+
+            .search-icon {
+                position: absolute;
+                left: 0.75rem;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--Kenchiszn-text-muted);
+            }
+
+            @media (max-width: 992px) {
+                .Kenchiszn-sidebar {
+                    display: none;
+                }
+
+                .main-content {
+                    margin-left: 0;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- Top Navigation -->
+        <header class="Kenchiszn-navbar fixed-top d-flex align-items-center px-4">
+            <div class="d-flex align-items-center w-100">
+                <a class="Kenchiszn-brand me-5" href="#">
+                    <img src="./color-circle-icon-layout.png" alt="" class="rounded-circle" width="70px">
+                </a>
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <button class="btn btn-link text-muted p-1"><span
+                            class="material-symbols-outlined">notifications</span></button>
+                    <button class="btn btn-link text-muted p-1"><span
+                            class="material-symbols-outlined">help</span></button>
+                    <div class="rounded-circle border"
+                        style="width: 32px; height: 32px; background: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNtlwKY285B3tpe0j0rD3wRH5SkxoJjXQ0u6U6e5-lUVC1crbLxAkVRrj0VO6DOsLR5cc1sI3p2agIBsOHkA75ufxDt1mb6H7TmwONS_nJ8113wXInPQuqbcPDy6GDFM-y7dEyfm9E5Ey7TOpA4RTnEk4433Ea-TU3PTwzrmMJJwZflt4JVJtXQvM2bycUJs8k74XLOEUqWOHxBmNLAYO-R_gpCmiTEIxZAR0pj4FHNluDgkFgnabc') center/cover;">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Sidebar -->
+        <aside class="Kenchiszn-sidebar">
+            <div class="d-flex align-items-center gap-3 mb-4 px-2">
+                <div class="bg-danger bg-opacity-10 p-2 rounded">
+                    <span class="material-symbols-outlined text-danger">shield</span>
+                </div>
+                <div>
+                    <div class="fw-bold text-danger small">Secure Banking</div>
+                    <div class="text-uppercase text-muted" style="font-size: 9px; letter-spacing: 1px;">Verified Session
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-grow-1">
+                <a class="nav-link-custom" href="./dashboard.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-link-custom active" href="#">
+                    <span class="material-symbols-outlined">history</span>
+                    <span>Transactions History</span>
+                </a>
+                <div class="mt-auto">
+                    <a class="nav-link-custom" href="./index.html">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        <!-- Main Content -->
+        <main class="main-content p-4">
+            <div class="container-fluid">
+                <!-- Header Actions -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Transaction History</h1>
+                        <p class="text-muted small mb-0 d-flex align-items-center gap-1">
+                            <span class="material-symbols-outlined fs-6">lock</span>
+                            Detailed record of your verified institutional activity.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Table Card -->
+                <div class="table-container">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">ID</th>
+                                    <th class="text-center">Amount</th>
+                                    <th class="text-center">Type</th>
+                                    <th class="text-center">Date &amp; Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trxScreen" class="text-center">
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- <div
+                        class="p-3 bg-light border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+                        <span class="small text-muted">Showing 1-20 of 145 transactions</span>
+                        <nav>
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled"><a class="page-link border-0 bg-transparent text-muted"
+                                        href="#"><span class="material-symbols-outlined">chevron_left</span></a></li>
+                                <li class="page-item active"><a class="page-link border-0 rounded mx-1 btn-Kenchiszn-primary"
+                                        href="#">1</a></li>
+                                <li class="page-item"><a class="page-link border-0 rounded mx-1 text-dark"
+                                        href="#">2</a></li>
+                                <li class="page-item"><a class="page-link border-0 rounded mx-1 text-dark"
+                                        href="#">3</a></li>
+                                <li class="page-item"><a class="page-link border-0 bg-transparent text-dark"
+                                        href="#"><span class="material-symbols-outlined">chevron_right</span></a></li>
+                            </ul>
+                        </nav>
+                    </div> -->
+                </div>
+                <!-- Footer Disclaimer -->
+                <footer class="text-center mt-5 mb-4 opacity-50">
+                    <div class="d-flex align-items-center justify-content-center gap-2">
+                        <span class="material-symbols-outlined fs-6">verified_user</span>
+                        <p class="mb-0 text-uppercase fw-bold" style="font-size: 9px; letter-spacing: 2px;">Encrypted
+                            Audit Log - Kenchiszn Bank Institutional Data Node</p>
+                    </div>
+                </footer>
+            </div>
+        </main>
+        <!-- Bootstrap Bundle with Popper -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script type="module">
+            import FirebaseBank from "./config.js"
+
+            const myBank = new FirebaseBank()
+
+        //     function reload_transactions(user) {
+        //         trxScreen.innerHTML = ""
+
+        //         if (!user.transactions) {
+        //             return
+        //         }
+
+        //         let transactions = Object.values(user.transactions).sort((a, b) => b.id - a.id)
+
+        //         transactions.forEach((trx) => {
+        //             let row = document.createElement("tr")
+        //             row.innerHTML += `
+        //     <td>${trx.id}</td>
+        //     <td>${trx.amount}</td>
+        //     <td>${trx.type}</td>
+        //     <td>${trx.date}</td>
+        // `
+        //             trxScreen.appendChild(row)
+        //         })
+        //     }
+
+        </script>
+    </body>
+
+    </html>

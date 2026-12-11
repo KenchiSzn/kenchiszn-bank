@@ -1,0 +1,466 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="alertScreen"></p>
+    <div class="Register">
+        <p>Register</p>
+        <span><i class="fa-solid fa-circle-user"></i><input type="text" placeholder="Fullname" id="user_name"></span>
+        <span><i class="fa-solid fa-envelope"></i><input type="email" placeholder="Email" id="user_email"></span>
+        <span><i class="fa-solid fa-lock"></i><input type="password" placeholder="Password" id="user_pass"></span>
+        <button id="registerUser">Register</button>
+        <div>
+            <p>Already have an Account?<a href="#">Login</a></p>
+        </div>
+    </div>
+
+    <div class="Login">
+        <p>Login</p>
+        <span><i class="fa-solid fa-envelope"></i><input type="email" placeholder="Email" id="login_email"></span>
+        <span><i class="fa-solid fa-lock"></i><input type="password" placeholder="Password" id="login_pass"></span>
+        <button id="loginUser">Login</button>
+        <button id="signinGoogle">Continue with Google</button>
+        <div>
+            <p>Don't have an Account?<a href="#" id="">Register</a></p>
+            <a href="#" id="resetPassword" type="reset">Forgot Password</a>
+        </div>
+    </div> -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kenchiszn Bank | Secure Portal</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --Kenchiszn-red: #D50000;
+            --Kenchiszn-white: #FFFFFF;
+            --Kenchiszn-bg: #fff8f6;
+            --Kenchiszn-text: #291714;
+            --Kenchiszn-muted: #5e3f3a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--Kenchiszn-bg);
+            color: var(--Kenchiszn-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: var(--Kenchiszn-white);
+            border-bottom: 1px solid #e8bcb5;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--Kenchiszn-red) !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 16px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--Kenchiszn-white);
+            border: 1px solid #e8bcb5;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-tabs {
+            border-bottom: 1px solid #e8bcb5;
+            margin-bottom: 24px;
+        }
+
+        .nav-tabs .nav-link {
+            color: var(--Kenchiszn-muted);
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+            padding-bottom: 8px;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--Kenchiszn-red);
+            border-bottom: 2px solid var(--Kenchiszn-red);
+            background: none;
+        }
+
+        .btn-primary {
+            background-color: var(--Kenchiszn-red);
+            border-color: var(--Kenchiszn-red);
+            font-weight: 600;
+            padding: 12px;
+        }
+
+        .btn-primary:hover {
+            background-color: #b70000;
+            border-color: #b70000;
+        }
+
+        .btn-outline-secondary {
+            border-color: #936e68;
+            color: var(--Kenchiszn-text);
+            padding: 12px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            color: var(--Kenchiszn-muted);
+        }
+
+        .input-group-text {
+            background-color: transparent;
+            border-right: none;
+            color: var(--Kenchiszn-muted);
+        }
+
+        .form-control {
+            border-left: none;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: var(--Kenchiszn-red);
+        }
+
+        .divider {
+            position: relative;
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #e8bcb5;
+            z-index: 1;
+        }
+
+        .divider span {
+            position: relative;
+            z-index: 2;
+            background-color: var(--Kenchiszn-white);
+            padding: 0 16px;
+            font-size: 12px;
+            color: var(--Kenchiszn-muted);
+        }
+
+        footer {
+            background-color: #fff0ee;
+            border-top: 1px solid #e8bcb5;
+            padding: 24px 0;
+        }
+
+        .footer-link {
+            color: var(--Kenchiszn-muted);
+            text-decoration: none;
+            font-size: 14px;
+            margin: 0 12px;
+        }
+
+        .footer-link:hover {
+            color: var(--Kenchiszn-red);
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .material-symbols-outlined {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <p id="alertScreen"></p>
+    <nav class="navbar navbar-expand-md">
+        <div class="container-xl">
+            <a class="navbar-brand" href="#">
+                <img src="./color-circle-icon-layout.png" class="rounded-circle" style="width: 70px;">
+            </a>
+            <div class="ms-auto d-none d-md-flex">
+                <a class="nav-link px-3" href="#">Personal</a>
+                <a class="nav-link px-3" href="#">Business</a>
+                <a class="nav-link px-3" href="#">Help</a>
+            </div>
+        </div>
+    </nav>
+    <main class="auth-container">
+        <div class="container d-flex flex-column align-items-center">
+
+            <!-- Alert Area -->
+            <div aria-live="assertive" class="alert alert-danger alert-dismissible fade show d-none mb-4 w-100"
+                id="alertScreen" role="alert" style="max-width: 440px;">
+                <span id="alertScreenText"></span>
+                <button aria-label="Close" class="btn-close" onclick="hideAlert()" type="button"></button>
+            </div>
+
+            <div class="auth-card">
+
+                <ul class="nav nav-tabs mb-4 gap-2" id="authTab" role="tablist">
+                    <li class="nav-item flex-fill" role="presentation">
+                        <button aria-controls="login" aria-selected="true" class="nav-link active w-100"
+                            data-bs-target="#login" data-bs-toggle="tab" id="login-switch" role="tab" type="button">
+                            Login
+                        </button>
+                    </li>
+                    <li class="nav-item flex-fill" role="presentation">
+                        <button aria-controls="register" aria-selected="false" class="nav-link w-100"
+                            data-bs-target="#register" data-bs-toggle="tab" id="register-switch" role="tab"
+                            type="button">
+                            Register
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="authTabContent">
+
+                    <!-- Login Pane -->
+                    <div aria-labelledby="login-switch" class="tab-pane fade show active" id="login" role="tabpanel">
+                        <h1 class="h4 fw-bold mb-1">Login to Kenchiszn Bank</h1>
+                        <p class="text-muted mb-4">Access your secure institutional dashboard.</p>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label" for="login_email">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><span
+                                            class="material-symbols-outlined">mail</span></span>
+                                    <input class="form-control" id="login_email" placeholder="Email" required
+                                        type="email" />
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <label class="form-label" for="login_pass">Password</label>
+                                    <a class="text-decoration-none small text-danger" href="#" id="resetPassword">Forgot
+                                        Password?</a>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text"><span
+                                            class="material-symbols-outlined">lock</span></span>
+                                    <input class="form-control" id="login_pass" placeholder="••••••••" required
+                                        type="password" />
+                                </div>
+                            </div>
+                            <button
+                                class="btn btn-primary w-100 mb-3 d-flex align-items-center justify-content-center gap-2"
+                                id="loginUser" type="submit">
+                                Login <span class="material-symbols-outlined fs-6">arrow_forward</span>
+                            </button>
+                            <div class="divider">
+                                <span>Or continue with</span>
+                            </div>
+                            <button
+                                class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2"
+                                id="signinGoogle" type="button">
+                                <svg class="w-5 h-5" height="20" viewBox="0 0 24 24" width="20">
+                                    <path
+                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                                        fill="#4285F4"></path>
+                                    <path
+                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                        fill="#34A853"></path>
+                                    <path
+                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
+                                        fill="#FBBC05"></path>
+                                    <path
+                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                                        fill="#EA4335"></path>
+                                </svg>
+                                Google
+                            </button>
+                        </form>
+
+                        <div class="mt-4 text-center" id="footerActionLogin">
+                            <p class="text-muted small mb-0">
+                                Don't have an account?
+                                <button class="btn btn-link p-0 text-danger fw-bold text-decoration-none small ms-1"
+                                    aria-controls="register" data-bs-target="#register" data-bs-toggle="tab"
+                                    type="button" id="signUpBtn">Sign Up</button>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Register Pane -->
+                    <div aria-labelledby="register-switch" class="tab-pane fade" id="register" role="tabpanel">
+                        <h1 class="h4 fw-bold mb-1">Create your Account</h1>
+                        <p class="text-muted mb-4">Join the future of secure digital banking.</p>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label" for="user_name">Full Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><span
+                                            class="material-symbols-outlined">person</span></span>
+                                    <input class="form-control" id="user_name" placeholder="Fullname" required
+                                        type="text" />
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="user_email">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><span
+                                            class="material-symbols-outlined">mail</span></span>
+                                    <input class="form-control" id="user_email" placeholder="name@gmail.com" required
+                                        type="email" />
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="user_pass">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><span
+                                            class="material-symbols-outlined">lock</span></span>
+                                    <input class="form-control" id="user_pass" placeholder="Create a strong password"
+                                        required type="password" />
+                                </div>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" id="terms" required type="checkbox" />
+                                <label class="form-check-label small" for="terms">
+                                    I agree to the <a class="text-danger" href="#">Terms of Service</a>
+                                </label>
+                            </div>
+                            <button class="btn btn-primary w-100" id="registerUser" type="submit">
+                                Create Account
+                            </button>
+                        </form>
+
+                        <div class="mt-4 text-center" id="footerActionRegister">
+                            <p class="text-muted small mb-0">
+                                Already have an account?
+                                <button class="btn btn-link p-0 text-danger fw-bold text-decoration-none small"
+                                    data-bs-target="#login" data-bs-toggle="tab" type="button" id="loginBtn">Login</button>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script type="module">
+
+        import FirebaseBank from "./config.js"
+
+        const myBank = new FirebaseBank()
+
+        registerUser.addEventListener("click", (e) => {
+            e.preventDefault()
+            let fullname = user_name.value
+            let email = user_email.value
+            let password = user_pass.value
+            myBank.registerWithEmailAndPassword(fullname, email, password)
+                .then((res) => {
+                    console.log(res);
+                    alertScreen.innerHTML = res['message']
+                    if (res['status']) {
+                        window.location.href = "./dashboard.html"
+                    }
+                })
+        })
+
+        signinGoogle.addEventListener("click", (e) => {
+            e.preventDefault()
+            myBank.registerWithGoogle()
+                .then((res) => {
+                    console.log(res);
+                    alertScreen.innerHTML = res['message']
+                    if (res['status']) {
+                        window.location.href = "./dashboard.html"
+                    }
+                })
+        })
+
+        loginUser.addEventListener("click", (e) => {
+            e.preventDefault()
+            let email = login_email.value
+            let password = login_pass.value
+            myBank.loginWithEmailAndPassword(email, password)
+                .then((res) => {
+                    console.log(res);
+                    alertScreen.innerHTML = res['message']
+                    if (res['status']) {
+                        window.location.href = "./dashboard.html"
+                    }
+                })
+        })
+
+        resetPassword.addEventListener("click", (e) => {
+            e.preventDefault()
+            const email = login_email.value.trim()
+
+            if (!email) {
+                alertScreen.innerHTML = "Please enter your email first.";
+                return;
+            }
+            myBank.resetPassword(email)
+                .then((res) => {
+                    console.log(res);
+                    alertScreen.innerHTML = res['message']
+                })
+        })
+
+        const signUpBtn = document.getElementById('signUpBtn');
+        const loginBtn = document.getElementById('loginBtn');
+
+        const loginPane = document.getElementById('login');
+        const registerPane = document.getElementById('register');
+
+        signUpBtn.addEventListener('click', () => {
+            loginPane.classList.remove('show', 'active');
+            registerPane.classList.add('show', 'active');
+        });
+
+        loginBtn.addEventListener('click', () => {
+            registerPane.classList.remove('show', 'active');
+            loginPane.classList.add('show', 'active');
+        });
+    </script>
+
+</body>
+
+</html>

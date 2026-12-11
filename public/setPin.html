@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Pin</title>
+</head>
+<body>
+     <!-- <div id="pinSetup">
+        <input type="text" placeholder="PIN" id="userPin">
+        <button id="setPin">Set Pin</button>
+    </div> -->
+
+       <div class="col-lg-4">
+                        <div class="apex-card bg-white d-flex flex-col justify-content-between">
+                            <div>
+                                <h3 class="h5 fw-bold mb-3">Security &amp; Access</h3>
+                                <div class="mb-4">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <span class="material-symbols-outlined text-success">verified_user</span>
+                                        <span class="small fw-semibold">2FA Active</span>
+                                    </div>
+                                    <p class="small text-muted">Manage your secure entry PIN for all institutional
+                                        transfers.</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small text-muted">System Access PIN</label>
+                                    <input class="form-control text-center fs-4 ls-lg" id="userPin" maxlength="4"
+                                        placeholder="****" type="password" />
+                                </div>
+                                <button class="btn btn-apex-secondary w-100 mb-2" id="setPin">Update PIN</button>
+                            </div>
+                            <div class="mt-4 pt-4 border-top">
+                                <div class="rounded-3 h-32 w-full bg-cover"
+                                    data-alt="An abstract visualization of digital security, featuring red light paths and secure nodes on a clean white background, reflecting high-end cybersecurity for a financial institution."
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEvAnuAk5-NOJ5CJv6C2989Senrwc7IBq_p-CKNYaJD9cj5lKRWQcn05ja4wwK-qbH_FaA6zF1oGxcsTBUU9uEyLxkvjXwlB42L485uJA588_KyXlsDHOoWqGuwREvhnY7UYrP9KbDaThpy9J-rgsFN7Y5PLl11xqfLYuC3v_slbbsVPJzthjhdz7jcYRFmdXgCGRRd_GH1bha1tT0KTdVXyWcxvARQGZx_xpOJ3PJuolqYV8YW_Gq')">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    <script type="module">
+        
+        import FirebaseBank from "./config.js"
+
+        const myBank = new FirebaseBank()
+
+        // setPin.addEventListener("click", () => {
+        //     let pin = userPin.value(trim)
+        //     if (!pin) {
+        //         alertScreen.innerHTML = "Please enter a pin"
+        //         return
+        //     }
+        //     let res = myBank.setPin(pin)
+        //     alertScreen.innerHTML = res['message']
+        //     if (res['status']) {
+        //         let user = res['data']
+        //         userPin.value = ""
+        //         reload_dashboard(user)
+        //     }
+        // })
+    </script>
+</body>
+</html>
